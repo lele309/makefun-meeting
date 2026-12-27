@@ -1,7 +1,7 @@
-import os
+from pathlib import Path
 
-TEXT = "I wasn't asleep — I was in power-saving mode while the meeting quietly updated itself into a meeting about the meeting."
+LINE = "I wasn't asleep — I was in power-saving mode while the meeting quietly updated itself into a meeting about the meeting."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(TEXT.strip())
+out_dir = Path("/output")
+out_dir.mkdir(parents=True, exist_ok=True)
+(out_dir / "entry.txt").write_text(LINE.strip(), encoding="utf-8")
